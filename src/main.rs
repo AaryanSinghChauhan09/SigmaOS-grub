@@ -38,6 +38,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         eprintln!("  list");
         eprintln!("  get <id>");
         eprintln!("  set-default <id>");
+        eprintln!("  export [file]       Write grub.cfg (default: stdout)");
         eprintln!("  path");
         return Ok(());
     }
@@ -90,6 +91,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             cfg.set_default(&args[1])?;
             save(&cfg)?;
             println!("default entry set to '{}'", args[1]);
+        }
+        "export" => {
+            let cfg = load();
+            let text = cfg.to_grub_cfg();
+            if args.len() > 1 {
+                fs::write(&args[1], &text)?;
+                println!("wrote {}", args[1]);
+            } else {
+                print!("{text}");
+            }
         }
         "path" => {
             println!("{}", state_path().display());

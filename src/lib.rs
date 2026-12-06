@@ -82,6 +82,32 @@ impl GrubConfig {
     pub fn from_json(s: &str) -> Result<Self, serde_json::Error> {
         serde_json::from_str(s)
     }
+
+    /// Render the configuration as a GRUB2 `grub.cfg` document with one
+    /// `menuentry` block per entry, `set default`/`set timeout` header,
+    /// and `--id` hints matching the entry ids.
+    pub fn to_grub_cfg(&self) -> String {
+        let mut out = String::new();
+        // GRUB's `default` is the menu index of the saved entry.
+        let default_idx = self
+            .entries
+            .keys()
+            .position(|k| k == &self.default_entry)
+            .unwrap_or(0);
+        out.push_str(&format!("set default=\"{default_idx}\"\n"));
+        out.push_str(&format!("set timeout={}\n\n", self.timeout));
+        for entry in self.entries.values() {
+            out.push_str(&format!(
+                "menuentry '{}' --id '{}' {{\n",
+                entry.title.replace('\'', "'\\''"),
+                entry.id
+            ));
+            out.push_str(&format!("    linux {} {}\n", entry.kernel, entry.options));
+            out.push_str(&format!("    initrd {}\n", entry.initrd));
+            out.push_str("}\n\n");
+        }
+        out
+    }
 }
 
 impl Default for GrubConfig {
@@ -165,5 +191,32 @@ mod tests {
         .unwrap();
         let list = cfg.list_entries();
         assert_eq!(list.len(), 1);
+    }
+
+    #[test]
+    fn test_to_grub_cfg() {
+        // Arrange
+        let mut cfg = GrubConfig::new();
+        cfg.timeout = 10;
+        for (id, title) in [("1", "SigmaOS"), ("2", "Rescue")] {
+            cfg.add_entry(BootEntry {
+                id: id.to_string(),
+                title: title.to_string(),
+                kernel: format!("/boot/vmlinuz-{id}"),
+                initrd: format!("/boot/initrd-{id}.img"),
+                options: "rw quiet".to_string(),
+            })
+            .unwrap();
+        }
+        cfg.set_default("2").unwrap();
+        // Act
+        let text = cfg.to_grub_cfg();
+        // Assert
+        assert!(text.contains("set default=\"1\""));
+        assert!(text.contains("set timeout=10"));
+        assert!(text.contains("menuentry 'SigmaOS' --id '1' {"));
+        assert!(text.contains("    linux /boot/vmlinuz-1 rw quiet"));
+        assert!(text.contains("    initrd /boot/initrd-1.img"));
+        assert!(text.contains("menuentry 'Rescue' --id '2' {"));
     }
 }
