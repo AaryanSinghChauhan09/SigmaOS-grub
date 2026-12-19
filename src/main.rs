@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
 //! sigmaos-grub CLI — GRUB bootloader configuration manager.
 
 use std::env;
@@ -40,6 +42,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         eprintln!("  set-default <id>");
         eprintln!("  export [file]       Write grub.cfg (default: stdout)");
         eprintln!("  path");
+        std::process::exit(2);
+    }
+    if args[0] == "--help" || args[0] == "-h" {
+        println!("usage: sigmaos-grub <add|list|get|set-default|export|path>");
         return Ok(());
     }
 
@@ -81,6 +87,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 println!("options: {}", entry.options);
             } else {
                 eprintln!("entry '{}' not found", args[1]);
+                std::process::exit(1);
             }
         }
         "set-default" => {
