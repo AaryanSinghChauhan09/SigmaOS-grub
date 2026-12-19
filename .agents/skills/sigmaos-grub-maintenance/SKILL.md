@@ -1,6 +1,6 @@
 ---
 name: sigmaos-grub-maintenance
-description: Maintain SigmaOS-grub (system): Maintain SigmaOS-grub implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-grub (system): Maintain SigmaOS-grub implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-grub Maintenance & Parity Skill
