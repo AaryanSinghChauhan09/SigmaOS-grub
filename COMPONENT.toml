@@ -6,3 +6,7 @@ kind = "system"
 provides = ["bootloader", "boot-entries"]
 depends_on = []
 maturity = "beta"
+
+[swap]
+category = "bootloader"
+variant = "SigmaOS-grub"
