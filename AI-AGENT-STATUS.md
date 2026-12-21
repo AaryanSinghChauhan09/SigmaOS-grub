@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-grub
-- **Description:** GRUB bootloader configuration and boot entry management
+- **Description:** SigmaOS GRUB bootloader configuration manager
 - **Implementation:** Rust — 3 source file(s), ~398 LOC + 1 shell script(s), ~42 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
+- **Last commit:** docs: qualify iso/debian-live path as SigmaOS-ISO repo (2026-12-21)
 - **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
