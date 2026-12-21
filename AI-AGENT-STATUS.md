@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-grub
 - **Description:** GRUB bootloader configuration and boot entry management
-- **Implementation:** Rust crate — 2 source file(s), ~340 LOC
+- **Implementation:** Rust — 3 source file(s), ~398 LOC + 1 shell script(s), ~42 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs(readme): document BootEntry model, CLI, grub.cfg export (2026-12-20)
