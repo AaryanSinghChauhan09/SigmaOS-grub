@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~340 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: add Debian-edition readiness section to STATUS.md (2026-12-20)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs(readme): document BootEntry model, CLI, grub.cfg export (2026-12-20)
+- **Working tree:** clean
 
 ## Connection status
 
