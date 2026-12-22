@@ -19,7 +19,7 @@
 
 ## 2. Connection Status (SigmaOS Fleet Interconnectivity)
 
-- **Provides:** `bootloader`, `boot-entries`
+- **Provides:** bootloader, boot-entries
 - **Consolidation / Suite Status:** Standalone (not part of a consolidated suite in `CONSOLIDATION.toml`)
 - **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
 - **GitHub Wiki Staging (`wiki/`):** Present & Clean
