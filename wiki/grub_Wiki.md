@@ -8,7 +8,7 @@ SigmaOS-grub is a SigmaOS component. **Kind:** system
 
 **Provides:** `bootloader`, `boot-entries`
 
-**Depends on:** (none)
+**Depends on:** `SigmaOS-system`
 
 **License:** GPL-3.0-or-later · **Maturity:** Implemented
 
