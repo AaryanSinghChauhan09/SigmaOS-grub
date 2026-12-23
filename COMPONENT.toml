@@ -1,17 +1,17 @@
+[component]
 name = "SigmaOS-grub"
 description = "SigmaOS GRUB bootloader configuration manager"
 version = "0.1.0"
 license = "GPL-3.0-or-later"
 kind = "system"
-provides = ["bootloader", "boot-entries"]
-depends_on = []
-maturity = "beta"
 
 [swap]
 category = "bootloader"
 variant = "SigmaOS-grub"
 
 [contract]
-provides = []
+provides = ["bootloader", "boot-entries", "sigmaos-grub"]
 depends_on = ["SigmaOS-system"]
 
+[maturity]
+status = "beta"

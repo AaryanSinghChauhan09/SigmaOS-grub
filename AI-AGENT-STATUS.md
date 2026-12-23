@@ -9,10 +9,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-grub
 - **Description:** SigmaOS GRUB bootloader configuration manager
 - **Implementation:** Rust — 3 source file(s), ~398 LOC + 1 shell script(s), ~42 LOC
-- **Language:** rust · **Maturity:** unknown
+- **Language:** rust · **Maturity:** beta
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync component contract and agent status (2026-12-22)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -20,13 +20,13 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** bootloader, boot-entries
+- **Provides:** bootloader, boot-entries, sigmaos-grub
 - **Depends on:** SigmaOS-system
 
 ## What's next
 
-- **Declared maturity:** `unknown`
-- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
+- **Declared maturity:** `beta`
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
