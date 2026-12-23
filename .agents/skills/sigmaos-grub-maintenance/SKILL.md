@@ -20,8 +20,8 @@ Use this skill whenever modifying `SigmaOS-grub` code, tests, manifests, or docu
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | None declared |
-| **Depends on** | None declared |
+| **Provides** | "bootloader", "boot-entries", "sigmaos-grub" |
+| **Depends on** | "SigmaOS-system" |
 
 ## 2. Current Status
 
