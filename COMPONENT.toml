@@ -14,4 +14,4 @@ provides = ["bootloader", "boot-entries", "sigmaos-grub"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
-status = "beta"
+status = "Beta"
