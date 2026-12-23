@@ -2,6 +2,7 @@
 name = "SigmaOS-grub"
 description = "SigmaOS GRUB bootloader configuration manager"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 kind = "system"
 
