@@ -6,7 +6,7 @@ GRUB bootloader configuration and boot entry management
 
 SigmaOS-grub is a SigmaOS component. **Kind:** system
 
-**Provides:** `bootloader`, `boot-entries`
+**Provides:** `bootloader`, `boot-entries`, `sigmaos-grub`
 
 **Depends on:** `SigmaOS-system`
 
