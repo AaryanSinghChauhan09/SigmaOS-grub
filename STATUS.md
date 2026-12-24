@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS GRUB bootloader configuration manager
+- **Description:** GRUB bootloader configuration manager
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-grub` · Version `0.1.0` · Kind `bootloader` · Category `System Services`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

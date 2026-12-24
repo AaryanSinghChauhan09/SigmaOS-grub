@@ -4,7 +4,7 @@ GRUB bootloader configuration and boot entry management
 
 ## Overview
 
-`SigmaOS-grub` — SigmaOS GRUB bootloader configuration manager. It follows the fleet-wide
+`SigmaOS-grub` — GRUB bootloader configuration manager. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-grub
-- **Description:** SigmaOS GRUB bootloader configuration manager
+- **Description:** GRUB bootloader configuration manager
 - **Implementation:** Rust — 3 source file(s), ~398 LOC + 1 shell script(s), ~42 LOC
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
