@@ -54,5 +54,16 @@ fn cli_help_no_args_and_isolated_grub_lifecycle() {
     let cfg = String::from_utf8_lossy(&export.stdout);
     assert!(cfg.contains("SigmaOS Trixie"), "grub.cfg={cfg}");
     assert!(!missing.status.success(), "missing get must exit nonzero");
+
+    let ver = Command::new(bin).arg("--version").output().unwrap();
+    let list_json = Command::new(bin)
+        .env("XDG_STATE_HOME", &state)
+        .args(["list", "--json"])
+        .output()
+        .unwrap();
+    assert!(ver.status.success());
+    assert!(String::from_utf8_lossy(&ver.stdout).contains("sigmaos-grub"));
+    assert!(list_json.status.success());
+    assert!(String::from_utf8_lossy(&list_json.stdout).contains("\"id\":\"trixie\""));
     let _ = std::fs::remove_dir_all(&state);
 }

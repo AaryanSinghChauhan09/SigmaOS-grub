@@ -31,22 +31,44 @@ fn save(cfg: &sigmaos_grub::GrubConfig) -> Result<(), Box<dyn std::error::Error>
     Ok(())
 }
 
+fn json_esc(s: &str) -> String {
+    s.replace('\\', "\\\\").replace('"', "\\\"")
+}
+
+const USAGE: &str = "usage: sigmaos-grub [--json] [--dry-run] <command> [args]\n\
+commands:\n\
+  add <id> <title> <kernel> <initrd> <options>\n\
+  list\n\
+  get <id>\n\
+  set-default <id>\n\
+  export [file]       Write grub.cfg (default: stdout)\n\
+  path\n\
+  --version, -V | --help, -h";
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args: Vec<String> = env::args().skip(1).collect();
-    if args.is_empty() {
-        eprintln!("usage: sigmaos-grub <command> [args]");
-        eprintln!("commands:");
-        eprintln!("  add <id> <title> <kernel> <initrd> <options>");
-        eprintln!("  list");
-        eprintln!("  get <id>");
-        eprintln!("  set-default <id>");
-        eprintln!("  export [file]       Write grub.cfg (default: stdout)");
-        eprintln!("  path");
+    let raw_args: Vec<String> = env::args().skip(1).collect();
+    if raw_args.is_empty() {
+        eprintln!("{USAGE}");
         std::process::exit(2);
     }
-    if args[0] == "--help" || args[0] == "-h" {
-        println!("usage: sigmaos-grub <add|list|get|set-default|export|path>");
+    if raw_args.iter().any(|a| a == "--help" || a == "-h") {
+        println!("{USAGE}");
         return Ok(());
+    }
+    if raw_args.iter().any(|a| a == "--version" || a == "-V") {
+        println!("sigmaos-grub {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
+
+    let json = raw_args.iter().any(|a| a == "--json");
+    let dry_run = raw_args.iter().any(|a| a == "--dry-run");
+    let args: Vec<String> = raw_args
+        .into_iter()
+        .filter(|a| a != "--json" && a != "--dry-run")
+        .collect();
+    if args.is_empty() {
+        eprintln!("{USAGE}");
+        std::process::exit(2);
     }
 
     match args[0].as_str() {
@@ -65,13 +87,40 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             };
             let mut cfg = load();
             cfg.add_entry(entry)?;
-            save(&cfg)?;
-            println!("entry '{}' added", args[1]);
+            if !dry_run {
+                save(&cfg)?;
+            }
+            if json {
+                println!(
+                    "{{\"action\":\"add\",\"id\":\"{}\",\"dry_run\":{dry_run}}}",
+                    json_esc(&args[1])
+                );
+            } else if dry_run {
+                println!("dry-run: entry '{}' validated", args[1]);
+            } else {
+                println!("entry '{}' added", args[1]);
+            }
         }
         "list" => {
             let cfg = load();
-            for entry in cfg.list_entries() {
-                println!("{}: {} ({})", entry.id, entry.title, entry.kernel);
+            if json {
+                let items: Vec<String> = cfg
+                    .list_entries()
+                    .iter()
+                    .map(|e| {
+                        format!(
+                            "{{\"id\":\"{}\",\"title\":\"{}\",\"kernel\":\"{}\"}}",
+                            json_esc(&e.id),
+                            json_esc(&e.title),
+                            json_esc(&e.kernel)
+                        )
+                    })
+                    .collect();
+                println!("{{\"entries\":[{}]}}", items.join(","));
+            } else {
+                for entry in cfg.list_entries() {
+                    println!("{}: {} ({})", entry.id, entry.title, entry.kernel);
+                }
             }
         }
         "get" => {
@@ -80,11 +129,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             let cfg = load();
             if let Some(entry) = cfg.get_entry(&args[1]) {
-                println!("id: {}", entry.id);
-                println!("title: {}", entry.title);
-                println!("kernel: {}", entry.kernel);
-                println!("initrd: {}", entry.initrd);
-                println!("options: {}", entry.options);
+                if json {
+                    println!(
+                        "{{\"id\":\"{}\",\"title\":\"{}\",\"kernel\":\"{}\",\"initrd\":\"{}\",\"options\":\"{}\"}}",
+                        json_esc(&entry.id),
+                        json_esc(&entry.title),
+                        json_esc(&entry.kernel),
+                        json_esc(&entry.initrd),
+                        json_esc(&entry.options)
+                    );
+                } else {
+                    println!("id: {}", entry.id);
+                    println!("title: {}", entry.title);
+                    println!("kernel: {}", entry.kernel);
+                    println!("initrd: {}", entry.initrd);
+                    println!("options: {}", entry.options);
+                }
             } else {
                 eprintln!("entry '{}' not found", args[1]);
                 std::process::exit(1);
@@ -96,15 +156,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             let mut cfg = load();
             cfg.set_default(&args[1])?;
-            save(&cfg)?;
-            println!("default entry set to '{}'", args[1]);
+            if !dry_run {
+                save(&cfg)?;
+            }
+            if json {
+                println!(
+                    "{{\"action\":\"set-default\",\"id\":\"{}\",\"dry_run\":{dry_run}}}",
+                    json_esc(&args[1])
+                );
+            } else {
+                println!("default entry set to '{}'", args[1]);
+            }
         }
         "export" => {
             let cfg = load();
             let text = cfg.to_grub_cfg();
             if args.len() > 1 {
-                fs::write(&args[1], &text)?;
-                println!("wrote {}", args[1]);
+                if !dry_run {
+                    fs::write(&args[1], &text)?;
+                }
+                if dry_run {
+                    println!("dry-run: would write {} ({} bytes)", args[1], text.len());
+                } else {
+                    println!("wrote {}", args[1]);
+                }
             } else {
                 print!("{text}");
             }
