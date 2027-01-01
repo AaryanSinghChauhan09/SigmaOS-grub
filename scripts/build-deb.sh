@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: GRUB bootloader configuration manager
- GRUB bootloader configuration manager
+ SigmaOS component: GRUB bootloader configuration manager
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
