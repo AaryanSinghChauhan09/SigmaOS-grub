@@ -183,17 +183,36 @@ pub fn parse_grub_cfg(text: &str) -> GrubConfig {
             });
 
             // Accumulate lines inside `{…}`.
+            //
+            // GRUB2 allows the opening brace on the same line as `menuentry`
+            // (most common) or on its own next line.  The outer loop already
+            // consumed the `menuentry` line, so `depth` starts at 1 (we know
+            // we're inside a block).  A standalone `{` must NOT increment
+            // `depth` — it's the opening brace of the block we already
+            // accounted for.  Only truly nested `{` blocks (rare in practice)
+            // should increment depth.
             let mut kernel = String::new();
             let mut initrd = String::new();
             let mut options = String::new();
             let mut depth = 1u32;
+            // Track whether we've seen the opening brace yet; the first
+            // standalone `{` is the block-open, not a nested block.
+            let mut seen_open_brace = false;
 
             for inner_raw in lines.by_ref() {
                 let inner = inner_raw.trim();
                 if inner == "{" {
-                    depth += 1;
+                    if !seen_open_brace {
+                        // This is the block-opening brace on its own line;
+                        // depth is already 1, so just mark it seen.
+                        seen_open_brace = true;
+                    } else {
+                        // Genuinely nested block — increment depth.
+                        depth += 1;
+                    }
                     continue;
                 }
+                seen_open_brace = true; // any non-{ line means we're inside
                 if inner == "}" {
                     depth -= 1;
                     if depth == 0 {
@@ -446,5 +465,30 @@ menuentry 'My OS' {
         assert_eq!(cfg.entries.len(), 1);
         let key = cfg.entries.keys().next().unwrap();
         assert_eq!(key, "my-os");
+    }
+
+    #[test]
+    fn test_parse_grub_cfg_brace_on_own_line_aaa() {
+        // Arrange: brace on its own line (valid but uncommon GRUB2 style).
+        // Before the fix this inflated depth to 2 and the block never closed,
+        // losing the entry entirely.
+        let text = "\
+set default=0
+set timeout=5
+menuentry 'Debian GNU/Linux' --id 'debian'
+{
+    linux /vmlinuz root=/dev/sda1 ro quiet
+    initrd /initrd.img
+}
+";
+        // Act
+        let cfg = parse_grub_cfg(text);
+        // Assert — entry must be parsed correctly
+        assert_eq!(cfg.entries.len(), 1);
+        let e = cfg.entries.get("debian").expect("entry 'debian' not found");
+        assert_eq!(e.title, "Debian GNU/Linux");
+        assert_eq!(e.kernel, "/vmlinuz");
+        assert!(e.options.contains("root=/dev/sda1"));
+        assert_eq!(e.initrd, "/initrd.img");
     }
 }
