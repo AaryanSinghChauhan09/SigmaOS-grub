@@ -1,6 +1,7 @@
 ## SigmaOS-grub
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-grub — Development Plan
 - [grub_Wiki](grub_Wiki.md) — SigmaOS-grub Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-grub — Regression Matrix
 - [SIGMAOS-GRUB_Wiki](SIGMAOS-GRUB_Wiki.md) — SigmaOS-SigmaOS-grub Component Wiki
