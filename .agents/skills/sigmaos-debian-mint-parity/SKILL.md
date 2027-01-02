@@ -1,6 +1,6 @@
 ---
 name: sigmaos-debian-mint-parity
-description: Debian trixie and Linux Mint parity rules for SigmaOS-grub (system, Rust).
+description: Debian trixie and Linux Mint parity rules for SigmaOS-grub (system_tool, Rust).
 ---
 
 # SigmaOS-grub — Debian & Linux Mint Parity Skill
@@ -11,7 +11,7 @@ Apply this skill when aligning `SigmaOS-grub` (`Kernel, Bootloader & Hardware Ab
 
 - **Debian Benchmark:** Debian `linux-image` / `initramfs-tools` / GRUB2 `trixie` packaging & `usrmerge` layout
 - **Linux Mint Benchmark:** Arch `mkinitcpio`/UKI, CachyOS BORE/LTO scheduler tuning, Mint `mintdrivers`, Pop!_OS `kernelstub`/`system76-power`, and Gentoo `dist-kernel`
-- **Contract:** `provides`: `bootloader`, `boot-entries`, `sigmaos-grub` · `depends_on`: `SigmaOS-system`
+- **Contract:** `provides`: `bootloader`, `boot-entries`, `sigmaos-grub`, `grub-cfg-parser`, `grub-cfg-render` · `depends_on`: `SigmaOS-system`
 
 ## 2. Debian-Derived Engineering Practices
 
@@ -38,6 +38,7 @@ Apply this skill when aligning `SigmaOS-grub` (`Kernel, Bootloader & Hardware Ab
 - **`dpkg-trigger` deferred hook batching:** coalesce repeated post-install updates (icon caches, MIME DB, initramfs, ldconfig) into idempotent triggers rather than running N times per transaction.
 - **`apt-pinning` & `needrestart` upgrade safety:** honor explicit suite/pocket priorities (`trixie` vs `trixie-sigmaos`) and signal reboot-required / service-restart state atomically after upgrades.
 - **`debsums` & `dpkg-statoverride` integrity:** verify installed file checksums and preserve explicit admin permission overrides across upgrades.
+- **`DEBIAN-GAPS.md` & `verify-deb-policy.sh` gap tracking:** maintain `DEBIAN-GAPS.md` (via `SigmaOS/scripts/generate_debian_gaps_md.py`) and verify built `.deb` packages against `SigmaOS-pkgs-deb/tests/verify-deb-policy.sh` (control fields, DEP-5 `copyright`, compressed changelogs/manpages, and `DEBIAN/conffiles`).
 
 ## 3. Packaging, FHS & Identity Rules
 
